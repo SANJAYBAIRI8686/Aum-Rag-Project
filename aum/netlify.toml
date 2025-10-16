@@ -1,0 +1,33 @@
+[build]
+  # Directory to change to before starting a build
+  base = "aum/"
+
+  # Directory that contains the deploy-ready HTML files and assets
+  publish = "aum/build/"
+
+  # Default build command
+  command = "npm run build"
+
+[[redirects]]
+  # Handle client-side routing, return all requests to index.html
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[headers]]
+  # Define which paths this specific [[headers]] block will cover.
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  # Define which paths this specific [[headers]] block will cover.
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
